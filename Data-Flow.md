@@ -1,6 +1,13 @@
 # Data Flow
 Primordial.ly Character Generator uses Avalonia's "MVVM" paradigm (Model, View, View Model) to manage and render it's data.  In this page, the examples will be about and "Example"
 
+The basic flow is...
+* View changes are flowed to the ViewModel using the x:Class attribute on the view and {Binding} in the xaml
+* ViewModel changes are flowed to the Model using RegisterModelUpdates for ObservableViewModel
+
+And the reverse is accomplished by 
+* Model changes are flowed to the ViewModel using ModelUpdatedImpl of ObservableViewModel
+* ViewModel changes are flowed to the View by {Binding} in the xaml
 ## Components
 
 ### View
